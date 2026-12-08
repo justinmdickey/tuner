@@ -1,7 +1,7 @@
 {
-  "name": "Tuner — Guitar & Ukulele",
+  "name": "Tuner — Guitar, Ukulele & Banjo",
   "short_name": "Tuner",
-  "description": "Offline chromatic tuner for guitar and ukulele. No ads, no tracking.",
+  "description": "Offline chromatic tuner for guitar, ukulele and banjo. No ads, no tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

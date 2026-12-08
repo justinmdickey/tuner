@@ -1,6 +1,6 @@
 # Tuner
 
-A guitar and ukulele tuner that is just a tuner. No ads, no analytics, no accounts,
+A guitar, ukulele and banjo tuner that is just a tuner. No ads, no analytics, no accounts,
 no network requests after it loads. Installs as a PWA and works offline.
 
 Live at [tuner.erisdor.com](https://tuner.erisdor.com).
@@ -15,6 +15,7 @@ vanilla JavaScript.
 - Guitar standard — E2 A2 D3 G3 B3 E4
 - Ukulele standard (reentrant) — G4 C4 E4 A4
 - Ukulele low-G — G3 C4 E4 A4
+- Banjo, 5-string open G — G4 D3 G3 B3 D4 (gDGBD)
 - Chromatic — nearest 12-TET note
 
 It detects which string you are playing, shows the deviation in cents on a needle,

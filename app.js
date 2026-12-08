@@ -34,6 +34,18 @@ const TUNINGS = {
       { label: 'A4', freq: 440.0 },
     ],
   },
+  banjo: {
+    label: 'Banjo',
+    // 5-string, open G (gDGBD). The short 5th string (high g) is listed first,
+    // in physical order, like the reentrant ukulele.
+    strings: [
+      { label: 'G4', freq: 392.0 },
+      { label: 'D3', freq: 146.83 },
+      { label: 'G3', freq: 196.0 },
+      { label: 'B3', freq: 246.94 },
+      { label: 'D4', freq: 293.66 },
+    ],
+  },
   chromatic: { label: 'Chromatic', strings: null },
 };
 

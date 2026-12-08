@@ -61,9 +61,11 @@ const GUITAR = [
 ];
 const UKE = [['G4', 392.0], ['C4', 261.63], ['E4', 329.63], ['A4', 440.0]];
 const UKE_LOW_G = [['G3', 196.0], ['C4', 261.63], ['E4', 329.63], ['A4', 440.0]];
+// 5-string banjo, open G (gDGBD): high short 5th string first.
+const BANJO = [['G4', 392.0], ['D3', 146.83], ['G3', 196.0], ['B3', 246.94], ['D4', 293.66]];
 
 describe('pure sine tones', () => {
-  for (const [label, f] of [...GUITAR, ...UKE, ...UKE_LOW_G]) {
+  for (const [label, f] of [...GUITAR, ...UKE, ...UKE_LOW_G, ...BANJO]) {
     test(`${label} ${f} Hz detected within 1 cent`, () => {
       const det = detectPitch(synth(f), SR);
       expect(det).not.toBeNull();
@@ -81,7 +83,7 @@ describe('pure sine tones', () => {
 });
 
 describe('harmonically rich (plucked-string-like) tones', () => {
-  for (const [label, f] of [...GUITAR, ...UKE]) {
+  for (const [label, f] of [...GUITAR, ...UKE, ...BANJO]) {
     test(`${label} ${f} Hz with 7 decaying harmonics within 1 cent`, () => {
       const det = detectPitch(synth(f, { harmonics: RICH, decay: 1.5 }), SR);
       expect(det).not.toBeNull();
@@ -197,6 +199,24 @@ describe('noisy but realistic signals', () => {
     const cents = centsBetween(det, 82.41);
     expect(cents).toBeLessThan(-18);
     expect(cents).toBeGreaterThan(-22);
+  });
+});
+
+describe('banjo octave pairs (G3/G4, D3/D4)', () => {
+  // The banjo tuning holds two notes in two octaves each, so an octave error
+  // here would light up the WRONG string, not just the wrong octave.
+  const strings = BANJO.map(([label, freq]) => ({ label, freq }));
+  const DOMINANT_2ND = [0.5, 1.0, 0.55, 0.35, 0.22, 0.12];
+  for (const [label, f] of [['D3', 146.83], ['G3', 196.0]]) {
+    test(`${label} with a loud 2nd harmonic maps to the ${label} string`, () => {
+      const det = detectPitch(synth(f, { harmonics: DOMINANT_2ND, decay: 1.5 }), SR);
+      expect(det).not.toBeNull();
+      expect(nearestString(det, strings).string.label).toBe(label);
+    });
+  }
+  test('the high 5th string (G4) maps to G4, not G3', () => {
+    const det = detectPitch(synth(392.0, { harmonics: RICH, decay: 1.5 }), SR);
+    expect(nearestString(det, strings).index).toBe(0);
   });
 });
 

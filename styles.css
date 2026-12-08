@@ -46,7 +46,8 @@ body {
 /* --- instrument selector -------------------------------------------------- */
 
 #modes {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   background: var(--surface);
   border-radius: 14px;
@@ -54,7 +55,8 @@ body {
 }
 
 #modes button {
-  flex: 1;
+  padding: 0 4px;
+  white-space: nowrap;
   min-height: var(--tap);
   border: 0;
   border-radius: 10px;
@@ -64,6 +66,12 @@ body {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Five instruments don't fit one row on a phone without squashing the labels:
+   use two rows of three there. */
+@media (max-width: 520px) {
+  #modes { grid-template-columns: repeat(3, 1fr); }
 }
 
 #modes button[aria-selected="true"] {
